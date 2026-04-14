@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Paleta exacta extraída del CSS real del sitio ── */
+@theme {
+  --color-kabod-heading:  #4B0173;   /* rgb(75,1,115)   — headings         */
+  --color-kabod-banner:   #490070;   /* rgb(73,0,112)   — banner tarjetas  */
+  --color-kabod-hover:    #710880;   /* rgb(113,8,125)  — hover botones    */
+  --color-kabod-lavanda:  #ADA2C4;   /* rgb(173,162,196)— fondo secciones  */
+  --color-kabod-footer:   #1d1e20;
+  --color-whatsapp:       #25D366;
+  --color-instagram:      #E1306C;
+  --color-linkedin:       #0077b5;
+}
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'PT Sans Narrow', system-ui, sans-serif;
+  background-color: #fff;
+  color: #0D141A;
+  font-size: 16px;
+}
+
+/* ── Tipografía exacta del original ── */
+/*  Headings principales: 64px / weight 700 / line-height 1.3  */
+.kabod-h1 {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: clamp(2.2rem, 5.2vw, 4rem);   /* 64px en desktop */
+  font-weight: 700;
+  line-height: 1.3;
+  color: #4B0173;
+}
+
+/*  Headings de sección: misma familia, algo más pequeño  */
+.kabod-h2 {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 4rem);     /* hasta 64px igual que h1 */
+  font-weight: 700;
+  line-height: 1.3;
+  color: #4B0173;
+}
+
+/*  Párrafos grandes: 32px / weight 400  */
+.kabod-body-lg {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: clamp(1.1rem, 2.6vw, 2rem);   /* 32px en desktop */
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/*  Título tarjeta (banner blanco sobre morado): 24px / 700  */
+.kabod-card-title {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);     /* 24px en desktop */
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+
+/*  Descripción tarjeta: 22px / 400  */
+.kabod-card-desc {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.375rem); /* 22px en desktop */
+  font-weight: 400;
+  line-height: 1.3;
+  color: #444;
+  text-align: center;
+}
+
+/*  Botón Contáctanos: Inter 17px / 500, border 3px, hover #710880  */
+.kabod-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  border: 3px solid #4B0173;
+  border-radius: 28px;
+  color: #490070;
+  background-color: transparent;
+  padding: 0.65rem 2.5rem;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  display: inline-block;
+  text-decoration: none;
+}
+.kabod-btn:hover {
+  background-color: #710880;
+  color: #fff;
+  border-color: #710880;
+}
+
+/*  Links nav: PT Sans Narrow, tamaño base  */
+.kabod-nav-link {
+  font-family: 'PT Sans Narrow', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}

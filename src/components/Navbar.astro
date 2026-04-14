@@ -1,0 +1,113 @@
+---
+const navLinks = [
+  { href: '/',          label: 'Inicio' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/nosotros',  label: 'Nosotros' },
+  { href: '/contacto',  label: 'Contacto' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="w-full bg-white sticky top-0 z-50 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-[70px]">
+
+    <!-- Logo -->
+    <a href="/" class="flex-shrink-0">
+      <img
+        src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=448,fit=crop,q=95/A3Q240lP5xsB9ppk/logo-horizontal4-YX4lg8oxBrtDak5E.png"
+        alt="Kabod Logistic"
+        class="h-12 w-auto"
+      />
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class="transition-colors duration-200"
+            style={`
+              font-family: 'PT Sans Narrow', sans-serif;
+              font-size: 16px;
+              font-weight: ${currentPath === link.href ? '700' : '400'};
+              color: ${currentPath === link.href ? '#4B0173' : '#1d1e20'};
+              border-bottom: ${currentPath === link.href ? '2px solid #4B0173' : '2px solid transparent'};
+              padding-bottom: 2px;
+            `}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA button — Inter 17px / 500 / border 3px -->
+    <a
+      href="https://wa.me/573114238892?text=Hola,%20Requiero%20informaci%C3%B3n"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="kabod-btn hidden md:inline-flex items-center gap-2"
+      style="padding: 0.5rem 1.5rem;"
+    >
+      Contáctanos
+    </a>
+
+    <!-- Mobile burger -->
+    <button
+      id="menu-toggle"
+      class="md:hidden p-2 rounded-md focus:outline-none"
+      style="color:#4B0173;"
+      aria-label="Abrir menú"
+    >
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-5">
+    <ul class="flex flex-col gap-1 pt-3">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class="block text-sm font-medium py-2 px-2 rounded-lg transition-colors"
+            style={`color: ${currentPath === link.href ? '#4B0173' : '#1d1e20'}; background: ${currentPath === link.href ? '#f3eeff' : 'transparent'};`}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-2">
+        <a
+          href="https://wa.me/573114238892?text=Hola,%20Requiero%20informaci%C3%B3n"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-full justify-center text-white text-sm font-semibold px-5 py-2.5 rounded-full"
+          style="background-color:#4B0173;"
+        >
+          Contáctanos
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden', !isHidden);
+    iconClose?.classList.toggle('hidden', isHidden);
+  });
+</script>

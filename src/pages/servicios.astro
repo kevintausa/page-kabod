@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const primaryServices = [
+  {
+    tag: 'Transporte Aéreo',
+    title: 'Transporte Aéreo',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+    desc: 'El transporte de mercancías por vía aérea se ha consolidado como una de las soluciones más eficientes y rápidas para movilizar carga tanto a nivel nacional como internacional.',
+    points: [
+      'Tiempos de entrega reducidos',
+      'Altos estándares de seguridad para mercancías de valor',
+      'Acceso a destinos de difícil alcance',
+      'Seguimiento en tiempo real de tu carga',
+    ],
+  },
+  {
+    tag: 'Transporte Marítimo',
+    title: 'Transporte Marítimo',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+    desc: 'El transporte marítimo es uno de los medios más utilizados para el traslado de mercancías a nivel internacional, especialmente cuando se trata de grandes volúmenes.',
+    points: [
+      'Gran capacidad de carga (FCL y LCL)',
+      'Menor costo comparado con otros medios',
+      'Rutas flexibles con múltiples tipos de embarcaciones',
+      'Ideal para cargas voluminosas o pesadas',
+    ],
+  },
+  {
+    tag: 'Transporte Terrestre',
+    title: 'Transporte Terrestre',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+    desc: 'Las redes viales facilitan la entrega oportuna de mercancías a nivel nacional e internacional. Contamos con flota diversa adaptada a cualquier tipo de carga.',
+    points: [
+      'Camiones de carga general y refrigerados',
+      'Plataformas y vehículos especializados',
+      'Cobertura nacional e internacional',
+      'Entrega puerta a puerta',
+    ],
+  },
+];
+
+const extraServices = [
+  { icon: '🌐', title: 'Consultoría en Comercio Exterior', desc: 'Asesoría en estrategias de expansión, regulaciones y normativa para el acceso a mercados internacionales.' },
+  { icon: '📋', title: 'Gestión Aduanera', desc: 'Tramitamos todos los procesos aduaneros para que tu mercancía cruce fronteras sin inconvenientes.' },
+  { icon: '🛡️', title: 'Seguros de Carga', desc: 'Protección integral contra daños, pérdidas o robos durante todo el trayecto de tu carga.' },
+  { icon: '📦', title: 'Embalaje y Etiquetado', desc: 'Embalajes certificados para cumplir estándares internacionales de exportación.' },
+  { icon: '🏭', title: 'Almacenamiento y Distribución', desc: 'Instalaciones seguras con gestión eficiente de inventarios y distribución last-mile.' },
+  { icon: '📊', title: 'Optimización de Costos', desc: 'Reducimos costos operativos y mejoramos la eficiencia de tu cadena logística.' },
+  { icon: '🔍', title: 'Análisis de Mercado', desc: 'Identificamos oportunidades y tendencias para posicionar mejor tu producto en el exterior.' },
+  { icon: '🤝', title: 'Coordinación Integrada', desc: 'Gestión completa de transporte, almacenaje y distribución bajo un solo proveedor.' },
+];
+---
+
+<Layout
+  title="Servicios – Kabod Logistic"
+  description="Transporte aéreo, marítimo, terrestre, consultoría aduanera y más. Soluciones logísticas integrales para el comercio exterior."
+>
+
+  <!-- HERO con imagen real -->
+  <section class="relative overflow-hidden">
+    <img
+      src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/A3Q240lP5xsB9ppk/transporte-y-logistica-de-los-productos-YKb3XPgvLNh2gnnE.jpg"
+      alt="Nuestros servicios"
+      class="w-full object-cover"
+      style="height: clamp(240px, 40vw, 480px);"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1F1346]/70 via-[#1F1346]/50 to-[#4B0173]/80 flex flex-col items-center justify-center text-white text-center px-4">
+      <p style="font-family:'PT Sans Narrow',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ADA2C4;" class="mb-3">Lo que ofrecemos</p>
+      <h1 class="kabod-h1 mb-3 drop-shadow-lg" style="color:#fff;">Nuestros Servicios</h1>
+      <p style="font-family:'PT Sans Narrow',sans-serif;font-size:clamp(1rem,2vw,1.25rem);color:#e5e7eb;" class="max-w-xl leading-relaxed">
+        Como operador logístico colombiano, ofrecemos soluciones integrales de comercio exterior
+        para conectar tu empresa con el mundo.
+      </p>
+    </div>
+  </section>
+
+  <!-- TRANSPORT SERVICES -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+      {primaryServices.map((s, i) => (
+        <div class={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${i % 2 !== 0 ? 'lg:[&>*:first-child]:order-last' : ''}`}>
+          <!-- Image -->
+          <div class="rounded-2xl overflow-hidden shadow-md">
+            <img
+              src={s.img}
+              alt={s.title}
+              class="w-full object-cover"
+              style="height: 340px;"
+            />
+          </div>
+          <!-- Text -->
+          <div>
+            <span class="inline-flex items-center bg-[#f3eeff] text-[#4B0173] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+              {s.tag}
+            </span>
+            <h2 class="kabod-h2 mb-4" style="font-size:clamp(1.4rem,2.5vw,2rem);">{s.title}</h2>
+            <p class="kabod-card-desc mb-5 text-left">{s.desc}</p>
+            <ul class="space-y-2">
+              {s.points.map(p => (
+                <li class="flex items-center gap-2 text-gray-700" style="font-family:'PT Sans Narrow',sans-serif;font-size:1.1rem;">
+                  <svg class="w-4 h-4 text-[#4B0173] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="h-1 bg-gradient-to-r from-[#490070] via-[#ADA2C4] to-[#673de6]"></div>
+
+  <!-- COMPLEMENTARY SERVICES -->
+  <section class="py-20 bg-[#f2f3f6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p style="font-family:'PT Sans Narrow',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4B0173;" class="mb-2">Más allá del transporte</p>
+        <h2 class="kabod-h2">Servicios Complementarios</h2>
+        <p class="mt-3 max-w-xl mx-auto" style="font-family:'PT Sans Narrow',sans-serif;font-size:1.2rem;color:#555;">
+          Te acompañamos en cada etapa de la cadena logística para una operación sin contratiempos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {extraServices.map(s => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+            <div class="text-3xl mb-3">{s.icon}</div>
+            <h3 style="font-family:'PT Sans Narrow',sans-serif;font-size:1.1rem;font-weight:700;color:#4B0173;" class="mb-2">{s.title}</h3>
+            <p style="font-family:'PT Sans Narrow',sans-serif;font-size:1rem;color:#555;" class="leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-r from-[#490070] to-[#4B0173] text-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="kabod-h2 mb-4" style="color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem);">¿Necesitas una cotización?</h2>
+      <p class="text-purple-200 mb-8" style="font-family:'PT Sans Narrow',sans-serif;font-size:1.2rem;">Escríbenos y te asesoramos sin costo con la solución ideal para tu carga.</p>
+      <a
+        href="https://wa.me/573114238892?text=Hola,%20necesito%20una%20cotizaci%C3%B3n%20de%20servicios"
+        target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-8 py-3 rounded-full text-sm transition-colors duration-200 shadow-lg">
+        Solicitar cotización
+      </a>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,241 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const heroGifs = [
+  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/disea--o-sin-tatulo-1-YZ98wbDPy1UG2lJw.gif',
+  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-10-mePxpnwVbQcOQDDk.gif',
+  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-11-ALpexoMrOlskKaO9.gif',
+  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-12-Yan1p9gV1VH7vkb4.gif',
+];
+
+const mainServices = [
+  {
+    title: 'CONSULTORÍA EN COMERCIO EXTERIOR',
+    desc: 'Te orientamos sobre las mejores estrategias y regulaciones para expandir tu negocio al mundo. Con nosotros, estás en buenas manos.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+  },
+  {
+    title: 'TRANSPORTE INTERNACIONAL',
+    desc: 'Desde el aire, el mar o por carretera, nos encargamos de que tu mercancía llegue a su destino de manera rápida y segura, sin importar el tamaño o el destino.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+  },
+  {
+    title: 'GESTIÓN ADUANERA',
+    desc: 'Nosotros nos encargamos de todos los trámites aduaneros, asegurándonos de que tu carga cumpla con las normativas locales e internacionales sin complicaciones.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+  },
+];
+
+const extraServices = [
+  {
+    title: 'SEGUROS DE CARGA',
+    desc: 'Aseguramos tu mercancía contra posibles daños, pérdida o robo durante el transporte, ya sea por aire, mar o tierra. Esto te da tranquilidad, sabiendo que tu inversión está protegida.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+  },
+  {
+    title: 'EMBALAJE Y ETIQUETADO',
+    desc: 'Protegemos tus productos con un embalaje de alta calidad, y nos aseguramos de que cumplan con todos los estándares internacionales de etiquetado para facilitar su transporte y recepción.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+  },
+  {
+    title: 'ALMACENAMIENTO Y DISTRIBUCIÓN',
+    desc: 'Te ofrecemos espacios seguros y estratégicos para almacenar tu mercancía y una distribución eficiente, para que siempre esté donde y cuando la necesites.',
+    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+  },
+];
+---
+
+<Layout title="Kabod Logistic – Operador Logístico Colombiano">
+
+  <!-- ══ SLIDER ══ -->
+  <section class="relative overflow-hidden bg-black">
+    <div id="slider" class="flex transition-transform duration-700 ease-in-out">
+      {heroGifs.map((gif, i) => (
+        <div class="min-w-full">
+          <img
+            src={gif}
+            alt={`Kabod Logistic – transporte ${i + 1}`}
+            class="w-full object-cover"
+            style="height: clamp(320px, 52vw, 580px);"
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        </div>
+      ))}
+    </div>
+
+    <button id="prev-btn" aria-label="Anterior"
+      class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button id="next-btn" aria-label="Siguiente"
+      class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+      {heroGifs.map((_, i) => (
+        <button data-dot={i} aria-label={`Imagen ${i + 1}`}
+          class={`w-3 h-3 rounded-full border-2 border-white transition-all duration-300 ${i === 0 ? 'bg-white' : 'bg-transparent'}`}>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- ══ BIENVENIDA ══
+       Heading:   64px / PT Sans Narrow / weight 700 / color #4B0173
+       Párrafo:   32px / PT Sans Narrow / weight 400 / color #000
+       Botón:     17px / Inter / weight 500 / border 3px #4B0173 / hover #710880
+  ══ -->
+  <section class="bg-white py-16 px-4 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="kabod-h1 mb-6">¡BIENVENIDOS A KABOD!</h1>
+
+      <p class="kabod-body-lg mb-10 max-w-3xl mx-auto" style="color:#000;">
+        somos un operador logístico colombiano especializado en ofrecer soluciones logísticas integrales
+        para facilitar el acceso de nuestros clientes a los mercados internacionales. Nos dedicamos a
+        ofrecer un servicio ágil, seguro y adaptado a las necesidades de cada negocio, siempre a la
+        vanguardia de las tendencias globales.
+      </p>
+
+      <a
+        href="https://wa.me/573114238892?text=Hola,%20Requiero%20informaci%C3%B3n"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="kabod-btn"
+      >
+        Contáctanos
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ ¿QUÉ PODEMOS HACER POR TI? ══
+       Fondo:        #ADA2C4
+       Heading:      64px / PT Sans Narrow / 700 / #4B0173
+       Subtítulo:    32px / PT Sans Narrow / 400 / #000
+       Título card:  24px / PT Sans Narrow / 700 / blanco
+       Desc card:    22px / PT Sans Narrow / 400 / gris
+  ══ -->
+  <section style="background-color:#ADA2C4;" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-4">
+        <h2 class="kabod-h2">¿QUÉ PODEMOS HACER POR TI?</h2>
+        <p class="kabod-body-lg mt-4 max-w-2xl mx-auto" style="color:#000;">
+          Como operador logístico en Colombia, tenemos todo lo que necesitas para que tu negocio
+          navegue con éxito en el mundo del comercio exterior.
+        </p>
+        <p class="mt-3" style="font-family:'PT Sans Narrow',sans-serif; font-size:1.25rem; font-weight:700; color:#4B0173;">
+          Estos son nuestros servicios:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        {mainServices.map(s => (
+          <div class="rounded-xl overflow-hidden shadow-md bg-white flex flex-col">
+            <div class="overflow-hidden" style="height:220px;">
+              <img src={s.img} alt={s.title}
+                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <!-- Banner: 24px / 700 / blanco -->
+            <div style="background-color:#490070;" class="px-4 py-3">
+              <h3 class="kabod-card-title">{s.title}</h3>
+            </div>
+            <!-- Descripción: 22px / 400 -->
+            <div class="px-4 py-4 flex-1">
+              <p class="kabod-card-desc">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICIOS LOGÍSTICOS INTEGRALES ══ -->
+  <section class="bg-white py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="kabod-h2" style="font-size:clamp(1.6rem,3.5vw,3rem);">
+          SERVICIOS LOGÍSTICOS INTEGRALES
+        </h2>
+        <p class="kabod-body-lg mt-4 max-w-2xl mx-auto" style="color:#000;">
+          Como operador logístico en Colombia, tenemos todo lo que necesitas para que tu negocio
+          navegue con éxito en el mundo del comercio exterior.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {extraServices.map(s => (
+          <div class="rounded-xl overflow-hidden shadow-md bg-white flex flex-col">
+            <div class="overflow-hidden" style="height:220px;">
+              <img src={s.img} alt={s.title}
+                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div style="background-color:#490070;" class="px-4 py-3">
+              <h3 class="kabod-card-title">{s.title}</h3>
+            </div>
+            <div class="px-4 py-4 flex-1">
+              <p class="kabod-card-desc">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section style="background: linear-gradient(20deg, rgb(138,6,204), rgb(14,93,184));" class="py-16 text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 style="font-family:'PT Sans Narrow',sans-serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; line-height:1.3;" class="mb-4">
+        ¿Listo para llevar tu negocio al mundo?
+      </h2>
+      <p style="font-family:'PT Sans Narrow',sans-serif; font-size:1.2rem;" class="text-purple-100 mb-8">
+        Contacta a nuestro equipo y recibe una asesoría personalizada sin costo.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://wa.me/573114238892?text=Hola,%20Requiero%20informaci%C3%B3n"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-7 py-3 rounded-full text-sm transition-colors">
+          Escribir por WhatsApp
+        </a>
+        <a href="/contacto"
+           class="inline-flex items-center justify-center border-2 border-white/60 hover:border-white text-white font-bold px-7 py-3 rounded-full text-sm transition-colors">
+          Formulario de contacto
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  const slider = document.getElementById('slider') as HTMLElement;
+  const dots   = document.querySelectorAll('[data-dot]');
+  const total  = dots.length;
+  let current  = 0;
+  let timer: ReturnType<typeof setInterval>;
+
+  function goTo(index: number) {
+    current = (index + total) % total;
+    slider.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => {
+      (d as HTMLElement).classList.toggle('bg-white',      i === current);
+      (d as HTMLElement).classList.toggle('bg-transparent', i !== current);
+    });
+  }
+
+  function resetAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 4500);
+  }
+
+  document.getElementById('prev-btn')?.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  document.getElementById('next-btn')?.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+  dots.forEach(d => d.addEventListener('click', () => {
+    goTo(Number((d as HTMLElement).dataset.dot)); resetAuto();
+  }));
+
+  resetAuto();
+</script>

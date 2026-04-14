@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Nosotros – Kabod Logistic"
+  description="Somos una empresa colombiana de comercio exterior comprometida en ofrecer soluciones sencillas y efectivas para acceder a mercados internacionales."
+>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-br from-[#490070] to-[#4B0173] text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p style="font-family:'PT Sans Narrow',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ADA2C4;" class="mb-3">Quiénes somos</p>
+      <h1 class="kabod-h1 mb-4" style="color:#fff;">Kabod Logistic</h1>
+      <p class="max-w-2xl mx-auto leading-relaxed" style="font-family:'PT Sans Narrow',sans-serif;font-size:clamp(1rem,2vw,1.3rem);color:#d1d5db;">
+        Una empresa colombiana comprometida con simplificar el comercio exterior para que tus
+        productos lleguen a cualquier rincón del mundo.
+      </p>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- GIF real -->
+        <div class="rounded-2xl overflow-hidden shadow-md">
+          <img
+            src="https://assets.zyrosite.com/A3Q240lP5xsB9ppk/orange-and-white-modern-logistic-company-presentation-mePxp4BjJnFX0LeJ.gif"
+            alt="Kabod Logistic – Presentación"
+            class="w-full object-cover"
+            style="max-height: 420px;"
+          />
+        </div>
+        <div>
+          <span class="inline-flex bg-[#f3eeff] text-[#4B0173] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+            Misión
+          </span>
+          <h2 class="kabod-h2 mb-5" style="font-size:clamp(1.6rem,3vw,2.5rem);">¿Quiénes somos?</h2>
+          <p class="kabod-card-desc mb-4 text-left">
+            Somos una empresa colombiana de comercio exterior, comprometida en ofrecer soluciones sencillas
+            y efectivas para que nuestros clientes accedan a mercados internacionales con confianza y agilidad.
+          </p>
+          <p class="kabod-card-desc text-left">
+            Nos mantenemos actualizados con las tendencias globales del sector logístico para garantizar que
+            el servicio que brindamos sea siempre de la más alta calidad, adaptado a las necesidades
+            específicas de cada cliente.
+          </p>
+          <div class="mt-8 p-5 rounded-2xl bg-[#f2f3f6] border-l-4 border-[#4B0173]">
+            <p class="italic leading-relaxed" style="font-family:'PT Sans Narrow',sans-serif;font-size:1.1rem;color:#374151;">
+              "Somos una empresa colombiana de comercio exterior, comprometida en ofrecer soluciones
+              sencillas y efectivas para que nuestros clientes accedan a mercados internacionales."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="py-20 bg-[#f2f3f6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="order-last lg:order-first">
+          <span class="inline-flex bg-[#f3eeff] text-[#4B0173] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
+            Visión
+          </span>
+          <h2 class="kabod-h2 mb-5" style="font-size:clamp(1.6rem,3vw,2.5rem);">Nuestra Visión 2026</h2>
+          <p class="kabod-card-desc mb-4 text-left">
+            Para el año 2026, establecernos como un operador logístico reconocido, distinguido por
+            nuestra confiabilidad y agilidad en facilitar el acceso de nuestros clientes a los
+            mercados internacionales.
+          </p>
+          <p class="kabod-card-desc text-left">
+            Nos comprometemos con la mejora continua y con mantener los más altos estándares de
+            servicio, siendo el aliado estratégico que las empresas colombianas necesitan para
+            competir a nivel global.
+          </p>
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            {[
+              { value: '2026', label: 'Meta de consolidación' },
+              { value: '100%', label: 'Orientación al cliente' },
+            ].map(s => (
+              <div class="bg-gradient-to-br from-[#490070] to-[#4B0173] rounded-xl p-5 text-white text-center">
+                <div style="font-family:'PT Sans Narrow',sans-serif;font-size:1.8rem;font-weight:700;">{s.value}</div>
+                <div style="font-family:'PT Sans Narrow',sans-serif;font-size:0.85rem;color:#e9d5ff;" class="mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <!-- Foto real de logística -->
+        <div class="rounded-2xl overflow-hidden shadow-md">
+          <img
+            src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=400,h=480,fit=crop/A3Q240lP5xsB9ppk/shutterstock_768607153-scaled-2560x1280-YleWp5XJ7Osk3q4Q.jpg"
+            alt="Kabod Logistic – Operaciones"
+            class="w-full object-cover"
+            style="height: 420px;"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <p style="font-family:'PT Sans Narrow',sans-serif;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4B0173;" class="mb-2">Lo que nos define</p>
+        <h2 class="kabod-h2">Nuestros Valores</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          { icon: '🤝', title: 'Confiabilidad', desc: 'Cumplimos con cada compromiso adquirido, siendo transparentes en cada etapa del proceso.' },
+          { icon: '⚡', title: 'Agilidad', desc: 'Respondemos con rapidez a las necesidades del mercado sin sacrificar la calidad del servicio.' },
+          { icon: '💡', title: 'Innovación', desc: 'Nos actualizamos constantemente para ofrecer las mejores prácticas disponibles en el sector.' },
+          { icon: '🌍', title: 'Visión Global', desc: 'Pensamos en grande y conectamos a nuestros clientes con oportunidades en cualquier parte del mundo.' },
+          { icon: '📣', title: 'Comunicación', desc: 'Mantenemos una comunicación clara y proactiva en cada etapa de la operación logística.' },
+          { icon: '🏆', title: 'Excelencia', desc: 'Buscamos siempre la mejora continua para superar las expectativas de nuestros clientes.' },
+        ].map(v => (
+          <div class="group bg-[#f2f3f6] rounded-2xl p-6 hover:bg-[#490070] transition-all duration-300 cursor-default">
+            <div class="text-3xl mb-3">{v.icon}</div>
+            <h3 style="font-family:'PT Sans Narrow',sans-serif;font-size:1.25rem;font-weight:700;" class="text-[#4B0173] group-hover:text-white mb-2 transition-colors">{v.title}</h3>
+            <p style="font-family:'PT Sans Narrow',sans-serif;font-size:1.1rem;" class="text-gray-500 group-hover:text-purple-100 leading-relaxed transition-colors">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-r from-[#490070] to-[#4B0173] text-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="kabod-h2 mb-4" style="color:#fff;font-size:clamp(1.8rem,3.5vw,2.8rem);">¿Quieres trabajar con nosotros?</h2>
+      <p class="text-purple-200 mb-8" style="font-family:'PT Sans Narrow',sans-serif;font-size:1.2rem;">Contáctanos y cuéntanos sobre tu proyecto de comercio exterior.</p>
+      <a href="/contacto"
+        class="inline-flex items-center gap-2 bg-white text-[#4B0173] hover:bg-gray-100 font-bold px-8 py-3 rounded-full text-sm transition-colors duration-200 shadow-lg">
+        Ir al formulario de contacto
+      </a>
+    </div>
+  </section>
+
+</Layout>

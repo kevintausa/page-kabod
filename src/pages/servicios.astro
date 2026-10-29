@@ -1,11 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/images';
 
 const primaryServices = [
   {
     tag: 'Transporte Aéreo',
     title: 'Transporte Aéreo',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+    img: IMAGES.transports.aereo,
     desc: 'El transporte de mercancías por vía aérea se ha consolidado como una de las soluciones más eficientes y rápidas para movilizar carga tanto a nivel nacional como internacional.',
     points: [
       'Tiempos de entrega reducidos',
@@ -17,7 +18,7 @@ const primaryServices = [
   {
     tag: 'Transporte Marítimo',
     title: 'Transporte Marítimo',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+    img: IMAGES.transports.maritimo,
     desc: 'El transporte marítimo es uno de los medios más utilizados para el traslado de mercancías a nivel internacional, especialmente cuando se trata de grandes volúmenes.',
     points: [
       'Gran capacidad de carga (FCL y LCL)',
@@ -29,7 +30,7 @@ const primaryServices = [
   {
     tag: 'Transporte Terrestre',
     title: 'Transporte Terrestre',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+    img: IMAGES.transports.terrestre,
     desc: 'Las redes viales facilitan la entrega oportuna de mercancías a nivel nacional e internacional. Contamos con flota diversa adaptada a cualquier tipo de carga.',
     points: [
       'Camiones de carga general y refrigerados',
@@ -60,7 +61,7 @@ const extraServices = [
   <!-- HERO con imagen real -->
   <section class="relative overflow-hidden">
     <img
-      src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/A3Q240lP5xsB9ppk/transporte-y-logistica-de-los-productos-YKb3XPgvLNh2gnnE.jpg"
+      src={IMAGES.bannerServicios}
       alt="Nuestros servicios"
       class="w-full object-cover"
       style="height: clamp(240px, 40vw, 480px);"

@@ -1,28 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/images';
 
-const heroGifs = [
-  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/disea--o-sin-tatulo-1-YZ98wbDPy1UG2lJw.gif',
-  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-10-mePxpnwVbQcOQDDk.gif',
-  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-11-ALpexoMrOlskKaO9.gif',
-  'https://assets.zyrosite.com/A3Q240lP5xsB9ppk/transporte-12-Yan1p9gV1VH7vkb4.gif',
-];
+const heroSlides = IMAGES.hero;
 
 const mainServices = [
   {
     title: 'CONSULTORÍA EN COMERCIO EXTERIOR',
     desc: 'Te orientamos sobre las mejores estrategias y regulaciones para expandir tu negocio al mundo. Con nosotros, estás en buenas manos.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+    img: IMAGES.cards.consultoria,
   },
   {
     title: 'TRANSPORTE INTERNACIONAL',
     desc: 'Desde el aire, el mar o por carretera, nos encargamos de que tu mercancía llegue a su destino de manera rápida y segura, sin importar el tamaño o el destino.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+    img: IMAGES.cards.transporte,
   },
   {
     title: 'GESTIÓN ADUANERA',
     desc: 'Nosotros nos encargamos de todos los trámites aduaneros, asegurándonos de que tu carga cumpla con las normativas locales e internacionales sin complicaciones.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+    img: IMAGES.cards.aduana,
   },
 ];
 
@@ -30,17 +26,17 @@ const extraServices = [
   {
     title: 'SEGUROS DE CARGA',
     desc: 'Aseguramos tu mercancía contra posibles daños, pérdida o robo durante el transporte, ya sea por aire, mar o tierra. Esto te da tranquilidad, sabiendo que tu inversión está protegida.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/avion-carga-3-YrDWML08J2IEX3XJ.jpg',
+    img: IMAGES.cards.seguros,
   },
   {
     title: 'EMBALAJE Y ETIQUETADO',
     desc: 'Protegemos tus productos con un embalaje de alta calidad, y nos aseguramos de que cumplan con todos los estándares internacionales de etiquetado para facilitar su transporte y recepción.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=440,fit=crop/A3Q240lP5xsB9ppk/generated/generated-d951BMyWjpUkL7VP.png',
+    img: IMAGES.cards.embalaje,
   },
   {
     title: 'ALMACENAMIENTO Y DISTRIBUCIÓN',
     desc: 'Te ofrecemos espacios seguros y estratégicos para almacenar tu mercancía y una distribución eficiente, para que siempre esté donde y cuando la necesites.',
-    img: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=451,fit=crop/A3Q240lP5xsB9ppk/generated/generated-AMq1QQgpPBf1zDQB.png',
+    img: IMAGES.cards.almacenamiento,
   },
 ];
 ---
@@ -50,14 +46,15 @@ const extraServices = [
   <!-- ══ SLIDER ══ -->
   <section class="relative overflow-hidden bg-black">
     <div id="slider" class="flex transition-transform duration-700 ease-in-out">
-      {heroGifs.map((gif, i) => (
+      {heroSlides.map((slide, i) => (
         <div class="min-w-full">
           <img
-            src={gif}
+            src={slide}
             alt={`Kabod Logistic – transporte ${i + 1}`}
             class="w-full object-cover"
             style="height: clamp(320px, 52vw, 580px);"
             loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
           />
         </div>
       ))}
@@ -77,7 +74,7 @@ const extraServices = [
     </button>
 
     <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-      {heroGifs.map((_, i) => (
+      {heroSlides.map((_, i) => (
         <button data-dot={i} aria-label={`Imagen ${i + 1}`}
           class={`w-3 h-3 rounded-full border-2 border-white transition-all duration-300 ${i === 0 ? 'bg-white' : 'bg-transparent'}`}>
         </button>

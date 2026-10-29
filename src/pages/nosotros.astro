@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { IMAGES } from '../data/images';
 ---
 
 <Layout
@@ -26,7 +27,7 @@ import Layout from '../layouts/Layout.astro';
         <!-- GIF real -->
         <div class="rounded-2xl overflow-hidden shadow-md">
           <img
-            src="https://assets.zyrosite.com/A3Q240lP5xsB9ppk/orange-and-white-modern-logistic-company-presentation-mePxp4BjJnFX0LeJ.gif"
+            src={IMAGES.nosotros.mision}
             alt="Kabod Logistic – Presentación"
             class="w-full object-cover"
             style="max-height: 420px;"
@@ -91,7 +92,7 @@ import Layout from '../layouts/Layout.astro';
         <!-- Foto real de logística -->
         <div class="rounded-2xl overflow-hidden shadow-md">
           <img
-            src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=400,h=480,fit=crop/A3Q240lP5xsB9ppk/shutterstock_768607153-scaled-2560x1280-YleWp5XJ7Osk3q4Q.jpg"
+            src={IMAGES.nosotros.operaciones}
             alt="Kabod Logistic – Operaciones"
             class="w-full object-cover"
             style="height: 420px;"

@@ -1,5 +1,7 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Las fuentes (PT Sans Narrow + Inter) se cargan desde el <link> de Layout.astro:
+   un @import aquí queda detrás de las reglas de Tailwind y el navegador lo descarta. */
 
 /* ── Paleta exacta extraída del CSS real del sitio ── */
 @theme {

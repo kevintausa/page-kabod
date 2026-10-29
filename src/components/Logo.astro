@@ -1,0 +1,32 @@
+---
+import { BRAND } from '../data/images';
+
+/**
+ * Logo oficial de Kabod en formato horizontal.
+ *
+ * - `variant="light"`: versión a color para fondos claros (navbar).
+ * - `variant="dark"`:  versión en blanco para el footer oscuro.
+ * - `tagline`:         añade el lema "Tú tienes la idea; nosotros la logística".
+ */
+interface Props {
+  variant?: 'light' | 'dark';
+  tagline?: boolean;
+  class?: string;
+}
+
+const { variant = 'light', tagline = false, class: className = '' } = Astro.props;
+
+const src = variant === 'dark'
+  ? (tagline ? BRAND.horizontalTaglineWhite : BRAND.horizontalWhite)
+  : (tagline ? BRAND.horizontalTagline : BRAND.horizontal);
+---
+
+<img
+  src={src}
+  alt="Kabod Logistic"
+  class={`w-auto ${className}`}
+  width={tagline ? 1446 : 1434}
+  height={tagline ? 437 : 434}
+  loading="eager"
+  decoding="async"
+/>

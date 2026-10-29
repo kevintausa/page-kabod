@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+
 const navLinks = [
   { href: '/',          label: 'Inicio' },
   { href: '/servicios', label: 'Servicios' },
@@ -13,12 +15,8 @@ const currentPath = Astro.url.pathname;
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-[70px]">
 
     <!-- Logo -->
-    <a href="/" class="flex-shrink-0">
-      <img
-        src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=448,fit=crop,q=95/A3Q240lP5xsB9ppk/logo-horizontal4-YX4lg8oxBrtDak5E.png"
-        alt="Kabod Logistic"
-        class="h-12 w-auto"
-      />
+    <a href="/" class="flex-shrink-0" aria-label="Kabod Logistic — Inicio">
+      <Logo class="h-12 sm:h-14" />
     </a>
 
     <!-- Desktop links -->
